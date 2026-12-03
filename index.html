@@ -150,7 +150,7 @@
           <a href="https://www.linkedin.com/in/ahmad-faisal-nawasih-035a20418" target="_blank" class="px-6 py-3 rounded-xl bg-[#0A66C2] text-white text-sm font-semibold shadow-lg shadow-blue-500/25 hover:bg-[#004182] hover:-translate-y-0.5 transition-all flex items-center gap-2">
             <i class="fa-brands fa-linkedin text-base"></i> Connect on LinkedIn
           </a>
-          <a href="https://github.com/USERNAME_GITHUB_KAMU" target="_blank" class="px-5 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-sm font-semibold border border-slate-700 hover:border-indigo-400 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+          <a href="https://github.com/ahmadfaisalnawasih2-sketch" target="_blank" class="px-5 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-sm font-semibold border border-slate-700 hover:border-indigo-400 hover:-translate-y-0.5 transition-all flex items-center gap-2">
             <i class="fa-brands fa-github text-base"></i> GitHub Profile
           </a>
           <a href="#projects" class="px-5 py-3 rounded-xl spotlight-card border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:border-indigo-400 transition-all">
@@ -221,7 +221,7 @@
           </p>
         </div>
         <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3">
-          <a href="https://github.com/USERNAME_GITHUB_KAMU/uas-taskflow-app" target="_blank" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5">
+          <a href="https://github.com/ahmadfaisalnawasih2-sketch" target="_blank" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5">
             <i class="fa-brands fa-github"></i> Source Code GitHub
           </a>
         </div>
@@ -341,7 +341,6 @@
     <div class="grid md:grid-cols-3 gap-6">
       <!-- Featured Video Card (Festival Film Banten) -->
       <div class="md:col-span-2 spotlight-card rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden flex flex-col">
-        <!-- Ganti URL src iframe YouTube di bawah dengan link video karya/demo kamu jika ada -->
         <div class="aspect-video bg-slate-900 relative flex items-center justify-center group">
           <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80" alt="Film & Videography" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent"></div>
@@ -478,8 +477,14 @@
       const currentWord = words[wordIndex];
       typingEl.textContent = isDeleting ? currentWord.substring(0, charIndex--) : currentWord.substring(0, charIndex++);
       let speed = isDeleting ? 40 : 80;
-      if (!isDeleting && charIndex === currentWord.length + 1) { isDeleting = true; speed = 1500; }
-      else if (isDeleting && charIndex === 0) { isDeleting = false; wordIndex = (wordIndex + 1) % words.length; speed = 350; }
+      if (!isDeleting && charIndex === currentWord.length + 1) {
+        isDeleting = true;
+        speed = 1600;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        speed = 400;
+      }
       setTimeout(typeEffect, speed);
     }
     typeEffect();
@@ -487,12 +492,37 @@
     // Dark Mode Toggle
     const themeToggle = document.getElementById("themeToggle");
     const themeIcon = document.getElementById("themeIcon");
+    const htmlEl = document.documentElement;
+
+    if (localStorage.getItem("theme") === "dark") {
+      htmlEl.classList.add("dark");
+      themeIcon.classList.replace("fa-moon", "fa-sun");
+    }
+
     themeToggle.addEventListener("click", () => {
-      document.documentElement.classList.toggle("dark");
-      themeIcon.className = document.documentElement.classList.contains("dark") ? "fa-solid fa-sun text-xs" : "fa-solid fa-moon text-xs";
+      htmlEl.classList.toggle("dark");
+      const isDark = htmlEl.classList.contains("dark");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      themeIcon.className = isDark ? "fa-solid fa-sun text-xs" : "fa-solid fa-moon text-xs";
     });
 
-    // Spotlight Mouse Tracking
+    // Scroll Progress & Reveal
+    window.addEventListener("scroll", () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById("scrollProgress").style.width = (winScroll / height) * 100 + "%";
+
+      document.querySelectorAll(".reveal").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+          el.classList.add("active");
+        }
+      });
+    });
+
+    // Trigger reveal on load
+    window.dispatchEvent(new Event("scroll"));
+
+    // Spotlight Hover Effect
     document.querySelectorAll(".spotlight-card").forEach((card) => {
       card.addEventListener("mousemove", (e) => {
         const rect = card.getBoundingClientRect();
@@ -501,31 +531,23 @@
       });
     });
 
-    // Scroll Progress
-    window.addEventListener("scroll", () => {
-      const scrollTop = document.documentElement.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      document.getElementById("scrollProgress").style.width = `${(scrollTop / scrollHeight) * 100}%`;
-    });
-
     // Project Filter
     function filterProjects(category, btn) {
       document.querySelectorAll(".filter-btn").forEach((b) => {
         b.classList.remove("bg-indigo-600", "text-white");
-        b.classList.add("text-slate-500");
+        b.classList.add("text-slate-500", "dark:text-slate-400");
       });
       btn.classList.add("bg-indigo-600", "text-white");
-      btn.classList.remove("text-slate-500");
+      btn.classList.remove("text-slate-500", "dark:text-slate-400");
+
       document.querySelectorAll(".project-item").forEach((item) => {
-        item.style.display = category === "all" || item.dataset.category === category ? "flex" : "none";
+        if (category === "all" || item.dataset.category === category) {
+          item.style.display = "flex";
+        } else {
+          item.style.display = "none";
+        }
       });
     }
-
-    // Scroll Reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("active"); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
   </script>
 </body>
 </html>
