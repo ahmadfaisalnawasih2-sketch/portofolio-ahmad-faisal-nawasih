@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmad Faisal Nawasih — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(99, 102, 241, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-grid-pattern {
+      background-image: radial-gradient(rgba(129, 140, 248, 0.12) 1px, transparent 1px);
+    }
+    .spotlight-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+    .dark .spotlight-card {
+      background: rgba(15, 23, 42, 0.76);
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(2deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-float:hover {
+      animation-play-state: paused;
+      transform: rotate(0deg) scale(1.02);
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 0.85s infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-[#070B14] text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white relative overflow-x-hidden transition-colors duration-300">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400 z-[60]" style="width: 0%"></div>
+
+  <!-- Ambient Blobs -->
+  <div class="fixed top-[-12%] left-[-8%] w-[480px] h-[480px] rounded-full bg-indigo-400/25 dark:bg-indigo-600/20 blur-[130px] -z-10 pointer-events-none"></div>
+  <div class="fixed bottom-[-10%] right-[-5%] w-[440px] h-[440px] rounded-full bg-sky-400/25 dark:bg-sky-500/15 blur-[130px] -z-10 pointer-events-none"></div>
+  <div class="fixed inset-0 bg-grid-pattern -z-20 pointer-events-none"></div>
+
+  <!-- Floating Pill Navbar -->
+  <header class="sticky top-4 z-50 px-4">
+    <div class="max-w-4xl mx-auto spotlight-card border border-white/90 dark:border-slate-800/90 shadow-[0_10px_35px_rgb(0,0,0,0.06)] rounded-full px-5 py-2.5 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2 text-base font-extrabold tracking-tight">
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 to-sky-400 text-white flex items-center justify-center text-xs font-mono shadow-sm">AF</span>
+        <span class="bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">faisal.dev</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-500 dark:text-slate-400">
+        <a href="#home" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Home</a>
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Projects</a>
+        <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Skills</a>
+        <a href="#gallery" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Gallery & Video</a>
+        <a href="#credentials" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Sertifikat</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" aria-label="Ganti Tema" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-300 flex items-center justify-center hover:scale-105 transition border border-slate-200/60 dark:border-slate-700">
+          <i id="themeIcon" class="fa-solid fa-moon text-xs"></i>
+        </button>
+        <a href="#contact" class="text-xs font-semibold px-4 py-2 rounded-full bg-slate-900 dark:bg-indigo-600 text-white hover:bg-indigo-600 transition shadow-sm">
+          Contact
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HOME / ABOUT ME -->
+  <section id="home" class="max-w-5xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-24">
+    <div class="flex flex-col-reverse md:flex-row items-center gap-12 lg:gap-16">
+      <div class="flex-1 space-y-6 text-center md:text-left">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 border border-indigo-100 dark:border-slate-800 shadow-sm text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          About Me • Ketua DPRO & Mahasiswa Teknik Informatika
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
+          Ahmad Faisal <br />
+          <span class="bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-400 bg-clip-text text-transparent">
+            Nawasih.
+          </span>
+        </h1>
+
+        <div class="font-mono text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300 bg-white/60 dark:bg-slate-900/60 inline-block px-3.5 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
+          <span class="text-indigo-500">&gt;</span> <span id="typingText" class="text-slate-900 dark:text-white font-semibold"></span><span class="cursor-blink text-indigo-500">_</span>
+        </div>
+
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto md:mx-0">
+          Halo! Saya mahasiswa S1 Teknik Informatika di <strong>Institut Teknologi dan Bisnis Bina Sarana Global</strong> (IPK 3.04) dengan minat pada bidang <span class="text-slate-900 dark:text-white font-semibold">Jaringan Komputer</span>, <span class="text-slate-900 dark:text-white font-semibold">Internet of Things (IoT)</span>, dan <span class="text-slate-900 dark:text-white font-semibold">Web Development</span>. Senang mempelajari teknologi baru dan berkolaborasi dalam tim.
+        </p>
+
+        <!-- Tautan Utama di Home: LinkedIn & GitHub -->
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+          <a href="https://www.linkedin.com/in/ahmad-faisal-nawasih-035a20418" target="_blank" class="px-6 py-3 rounded-xl bg-[#0A66C2] text-white text-sm font-semibold shadow-lg shadow-blue-500/25 hover:bg-[#004182] hover:-translate-y-0.5 transition-all flex items-center gap-2">
+            <i class="fa-brands fa-linkedin text-base"></i> Connect on LinkedIn
+          </a>
+          <a href="https://github.com/USERNAME_GITHUB_KAMU" target="_blank" class="px-5 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-sm font-semibold border border-slate-700 hover:border-indigo-400 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+            <i class="fa-brands fa-github text-base"></i> GitHub Profile
+          </a>
+          <a href="#projects" class="px-5 py-3 rounded-xl spotlight-card border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:border-indigo-400 transition-all">
+            Lihat Proyek
+          </a>
+        </div>
+
+        <!-- Ringkasan Pendidikan & Pengalaman Kerja Singkat di About Me -->
+        <div class="grid sm:grid-cols-2 gap-3 pt-4">
+          <div class="spotlight-card p-4 rounded-2xl border border-white dark:border-slate-800 shadow-xs text-left">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Pendidikan Saat Ini</p>
+            <p class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">ITB Bina Sarana Global</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">S1 Teknik Informatika • Alumni MAN 4 Tangerang</p>
+          </div>
+          <div class="spotlight-card p-4 rounded-2xl border border-white dark:border-slate-800 shadow-xs text-left">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Pengalaman Kerja</p>
+            <p class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Operasional & Sortir Logistik</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Manajemen distribusi, scan barcode & akurasi data</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foto Profil -->
+      <div class="relative group">
+        <div class="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-indigo-500 via-sky-400 to-amber-300 opacity-35 blur-xl group-hover:opacity-60 transition duration-500"></div>
+        <div class="relative w-60 h-72 sm:w-72 sm:h-84 rounded-[1.85rem] overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl bg-slate-200 dark:bg-slate-800 animate-float transition-all duration-500">
+          <img src="profil.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Ahmad+Faisal+Nawasih&size=500&background=4f46e5&color=fff'" alt="Ahmad Faisal Nawasih" class="w-full h-full object-cover" />
+          <div class="absolute bottom-3 left-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/50 dark:border-slate-700/60 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold text-slate-900 dark:text-white">Tangerang, Banten</p>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400">Open to Opportunities</p>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROJECTS -->
+  <section id="projects" class="max-w-5xl mx-auto px-6 py-14 reveal">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-mono">01 // Featured Works</p>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Projects</h2>
+      </div>
+
+      <div class="flex gap-1.5 bg-white/90 dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 self-start">
+        <button onclick="filterProjects('all', this)" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">Semua</button>
+        <button onclick="filterProjects('web', this)" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition">Web & AI</button>
+        <button onclick="filterProjects('network', this)" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition">Networking</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Project 1: TaskFlow (Tugas UAS) -->
+      <div data-category="web" class="project-item spotlight-card p-7 rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:border-purple-400/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400">
+              PHP Native • MySQL • JavaScript
+            </span>
+            <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Featured App</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">TaskFlow — Aplikasi Manajemen Tugas</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            Aplikasi web produktivitas untuk mengelola daftar tugas harian, prioritas, pemantauan tenggat waktu, statistik status real-time, serta progress bar otomatis.
+          </p>
+        </div>
+        <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3">
+          <a href="https://github.com/USERNAME_GITHUB_KAMU/uas-taskflow-app" target="_blank" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5">
+            <i class="fa-brands fa-github"></i> Source Code GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 2: Essay Auto Correction -->
+      <div data-category="web" class="project-item spotlight-card p-7 rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:border-emerald-400/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              Web App • AI Integration
+            </span>
+            <i class="fa-solid fa-robot text-slate-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Essay Auto Correction (Ujian Kombinasi)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            Sistem pembuatan paket ujian pilihan ganda dan esai yang dilengkapi analisis kemiripan makna berbasis kecerdasan buatan (AI) untuk penilaian otomatis.
+          </p>
+        </div>
+        <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800">
+          <span class="text-xs text-slate-400 font-medium">Academic Web Project</span>
+        </div>
+      </div>
+
+      <!-- Project 3: PT Sinergi Digital Nusantara -->
+      <div data-category="network" class="project-item spotlight-card p-7 rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:border-indigo-400/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+              Cisco Packet Tracer • Enterprise
+            </span>
+            <i class="fa-solid fa-network-wired text-slate-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Perancangan Jaringan PT Sinergi Digital Nusantara</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            Implementasi topologi jaringan multi-departemen (Accounting, Marketing, HRD, Operasional, Pusat TI) dengan segmentasi VLAN, IP Phone, dan routing antar-divisi.
+          </p>
+        </div>
+        <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800">
+          <span class="text-xs text-slate-400 font-medium">Network Architecture Simulation</span>
+        </div>
+      </div>
+
+      <!-- Project 4: Netvia Technology -->
+      <div data-category="network" class="project-item spotlight-card p-7 rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:border-sky-400/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400">
+              LAN, DNS & DHCP • Cisco Packet Tracer
+            </span>
+            <i class="fa-solid fa-server text-slate-400"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Desain Jaringan Lokal Netvia Technology</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            Perancangan infrastruktur jaringan lokal terintegrasi yang menghubungkan ruang Server (DNS), Ruang IT, HRD, dan Marketing menggunakan layanan DHCP otomatis.
+          </p>
+        </div>
+        <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800">
+          <span class="text-xs text-slate-400 font-medium">Local Area Network Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SKILLS -->
+  <section id="skills" class="max-w-5xl mx-auto px-6 py-14 reveal">
+    <div class="mb-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-mono">02 // Expertise</p>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Skills</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="spotlight-card p-7 rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)]">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-code"></i>
+          </span>
+          Technical & Creative Skills
+        </h3>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">Cisco Packet Tracer</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">Basic Networking</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">HTML, CSS & PHP</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">Microsoft Office</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">Photography</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">Videography</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">Event Documentation</span>
+        </div>
+      </div>
+
+      <div class="spotlight-card p-7 rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)]">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-users"></i>
+          </span>
+          Soft Skills & Leadership
+        </h3>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">Kepemimpinan (Ketua DPRO)</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">Teliti & Bertanggung Jawab</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">Disiplin Tinggi</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">Komunikasi Efektif</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">Manajemen Waktu</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GALLERY & VIDEO -->
+  <section id="gallery" class="max-w-5xl mx-auto px-6 py-14 reveal">
+    <div class="mb-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-mono">03 // Creative & Documentation</p>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Gallery & Video</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Dokumentasi karya sinematografi, fotografi, serta aktivitas organisasi dan proyek.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Featured Video Card (Festival Film Banten) -->
+      <div class="md:col-span-2 spotlight-card rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)] overflow-hidden flex flex-col">
+        <!-- Ganti URL src iframe YouTube di bawah dengan link video karya/demo kamu jika ada -->
+        <div class="aspect-video bg-slate-900 relative flex items-center justify-center group">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80" alt="Film & Videography" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent"></div>
+          <div class="absolute bottom-5 left-6 right-6 text-white">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-indigo-600">Nominasi Film Terbaik Mahasiswa 2025</span>
+            <h3 class="text-xl font-bold mt-2">Produksi Film Pendek — Festival Film Banten</h3>
+            <p class="text-xs text-slate-300 mt-1">Karya kolaborasi tim dalam bidang sinematografi, penyutradaraan, dan editing video.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Cards -->
+      <div class="space-y-6">
+        <div class="spotlight-card rounded-3xl border border-white dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.03)] group">
+          <div class="h-36 bg-slate-200 dark:bg-slate-800 overflow-hidden relative">
+            <img src="profil.jpg" onerror="this.src='https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80'" alt="Photography" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-4">
+            <span class="text-[11px] font-bold text-purple-600 dark:text-purple-400">Photography</span>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">Outdoor & Golden Hour Shoot</h4>
+          </div>
+        </div>
+
+        <div class="spotlight-card rounded-3xl border border-white dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.03)] group">
+          <div class="h-36 bg-slate-200 dark:bg-slate-800 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" alt="Event Documentation" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-4">
+            <span class="text-[11px] font-bold text-sky-600 dark:text-sky-400">Event Documentation</span>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">Dokumentasi Kegiatan Kampus & Organisasi</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CREDENTIALS / SERTIFIKAT (Nilai Tambah UAS) -->
+  <section id="credentials" class="max-w-5xl mx-auto px-6 py-14 reveal">
+    <div class="mb-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-mono">04 // Achievements</p>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Sertifikat & Penghargaan</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <a href="https://www.credly.com/go/rbVoFxic" target="_blank" class="spotlight-card p-6 rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:border-amber-400/70 hover:-translate-y-1 transition block">
+        <div class="flex items-center justify-between text-xs font-bold text-amber-600 dark:text-amber-400 mb-2">
+          <span><i class="fa-brands fa-aws text-base mr-1"></i> AWS Academy</span>
+          <span>2026 ↗</span>
+        </div>
+        <h3 class="font-bold text-slate-900 dark:text-white text-sm">Cloud Architecting — Graduate</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">60 Hours • Digital Badge Credly</p>
+      </a>
+
+      <a href="https://www.credly.com/go/De0uuOyS" target="_blank" class="spotlight-card p-6 rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)] hover:border-amber-400/70 hover:-translate-y-1 transition block">
+        <div class="flex items-center justify-between text-xs font-bold text-amber-600 dark:text-amber-400 mb-2">
+          <span><i class="fa-brands fa-aws text-base mr-1"></i> AWS Academy</span>
+          <span>2026 ↗</span>
+        </div>
+        <h3 class="font-bold text-slate-900 dark:text-white text-sm">Cloud Foundations — Graduate</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">20 Hours • Digital Badge Credly</p>
+      </a>
+
+      <div class="spotlight-card p-6 rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)]">
+        <div class="flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-2">
+          <span><i class="fa-solid fa-film mr-1"></i> Festival Film Banten</span>
+          <span>2025</span>
+        </div>
+        <h3 class="font-bold text-slate-900 dark:text-white text-sm">Nominasi Film Terbaik Kategori Mahasiswa</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Kremov Pictures & Disdikbud Banten</p>
+      </div>
+
+      <div class="spotlight-card p-6 rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)]">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">
+          <span><i class="fa-solid fa-landmark mr-1"></i> Organisasi</span>
+          <span>2023</span>
+        </div>
+        <h3 class="font-bold text-slate-900 dark:text-white text-sm">Majelis Permusyawaratan Kelas (MPK)</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Komisi B Departemen Bela Negara</p>
+      </div>
+
+      <div class="spotlight-card p-6 rounded-3xl border border-white dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.03)]">
+        <div class="flex items-center justify-between text-xs font-bold text-rose-600 dark:text-rose-400 mb-2">
+          <span><i class="fa-solid fa-heart-pulse mr-1"></i> Kemanusiaan</span>
+          <span>2023</span>
+        </div>
+        <h3 class="font-bold text-slate-900 dark:text-white text-sm">Palang Merah Remaja (PMR)</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Panitia Kembar Pengukuhan & Pelantikan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT FOOTER -->
+  <footer id="contact" class="max-w-5xl mx-auto px-6 pt-10 pb-16 reveal">
+    <div class="rounded-[2.25rem] bg-gradient-to-br from-slate-900 via-[#0F172A] to-indigo-950 text-white p-8 md:p-12 shadow-2xl relative overflow-hidden border border-slate-800">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div class="space-y-2 max-w-md">
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-400 font-mono">05 // Contact</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold">Mari Terhubung!</h2>
+          <p class="text-sm text-slate-400">
+            Kp. Buaran, Ds. Waliwis, Kec. Mekar Baru, Kab. Tangerang, Banten.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="https://www.linkedin.com/in/ahmad-faisal-nawasih-035a20418" target="_blank" class="px-4 py-3 rounded-2xl bg-sky-500/20 text-sky-300 border border-sky-500/30 hover:bg-sky-500 hover:text-white transition">
+            <i class="fa-brands fa-linkedin mr-1.5 text-sm"></i> LinkedIn
+          </a>
+          <a href="https://wa.me/6285777641058" target="_blank" class="px-4 py-3 rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-white transition">
+            <i class="fa-brands fa-whatsapp mr-1.5 text-sm"></i> +62 857-7764-1058
+          </a>
+          <a href="mailto:ahmadfaisalnawasih@gmail.com" class="px-4 py-3 rounded-2xl bg-white/10 text-white border border-white/15 hover:bg-white hover:text-slate-900 transition">
+            <i class="fa-solid fa-envelope mr-1.5 text-sm"></i> Gmail
+          </a>
+          <a href="https://instagram.com/challlz_" target="_blank" class="px-4 py-3 rounded-2xl bg-pink-500/20 text-pink-300 border border-pink-500/30 hover:bg-pink-500 hover:text-white transition">
+            <i class="fa-brands fa-instagram mr-1.5 text-sm"></i> @challlz_
+          </a>
+        </div>
+      </div>
+
+      <div class="relative z-10 border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+        <p>&copy; 2026 Ahmad Faisal Nawasih. All rights reserved.</p>
+        <p class="font-mono text-[11px]">Hosted on GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Typing Animation
+    const words = ["Jaringan Komputer.", "Internet of Things (IoT).", "Web Development.", "Cloud Computing."];
+    let wordIndex = 0, charIndex = 0, isDeleting = false;
+    const typingEl = document.getElementById("typingText");
+
+    function typeEffect() {
+      const currentWord = words[wordIndex];
+      typingEl.textContent = isDeleting ? currentWord.substring(0, charIndex--) : currentWord.substring(0, charIndex++);
+      let speed = isDeleting ? 40 : 80;
+      if (!isDeleting && charIndex === currentWord.length + 1) { isDeleting = true; speed = 1500; }
+      else if (isDeleting && charIndex === 0) { isDeleting = false; wordIndex = (wordIndex + 1) % words.length; speed = 350; }
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // Dark Mode Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    themeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      themeIcon.className = document.documentElement.classList.contains("dark") ? "fa-solid fa-sun text-xs" : "fa-solid fa-moon text-xs";
+    });
+
+    // Spotlight Mouse Tracking
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Scroll Progress
+    window.addEventListener("scroll", () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById("scrollProgress").style.width = `${(scrollTop / scrollHeight) * 100}%`;
+    });
+
+    // Project Filter
+    function filterProjects(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.remove("bg-indigo-600", "text-white");
+        b.classList.add("text-slate-500");
+      });
+      btn.classList.add("bg-indigo-600", "text-white");
+      btn.classList.remove("text-slate-500");
+      document.querySelectorAll(".project-item").forEach((item) => {
+        item.style.display = category === "all" || item.dataset.category === category ? "flex" : "none";
+      });
+    }
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("active"); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
